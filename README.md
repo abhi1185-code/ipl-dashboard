@@ -1,38 +1,77 @@
-# Java Brains IPL Dashboard
+# 🏏 IPL Dashboard
 
-Browse your favorite IPL teams and access their past games details, wins and losses ratios - accessible by team and tournament year.
+A full stack web application to browse IPL teams, their latest matches, win/loss ratio and season-wise match history (2008–2020). Built with a **Spring Boot** REST back end and a **React** front end.
 
-This is a companion project for the Java Brains course on Full Stack Development using Spring Boot and React JS.
+> Built by following the Java Brains course *Full Stack Development with Spring Boot and React* ([original project](https://github.com/koushikkothagal/ipl-dashboard)).
 
-Check out the playlist below to see this app built end-to-end from scratch.
-
-Full Playlist:
-https://youtube.com/playlist?list=PLqq-6Pq4lTTa8V613TZhGq4o8hSgkMGQ0
-
-
-## Screenshots
+## 📸 Screenshots
 
 ### Team Page
-
-![Team Page Page](/README/team-page.jpg)
+![Team Page](/README/team-page.jpg)
 
 ### Matches Page
-
 ![Matches Page](/README/matches-page.jpg)
 
-## Technologies
+## ✨ Features
 
-* Spring Boot
-* Spring Batch
-* Java Persistence API, Repositories and JPQL
-* HSQL DB
-* React JS
-* AWS BeanStalk
+- **Home page** listing all IPL teams
+- **Team page** with the 4 latest matches and a win/loss pie chart
+- **Matches page** showing every match a team played in a selected season, with a year selector
+- Match data loaded from a CSV file into the database at startup using a **Spring Batch** job
 
-## Data Set Used
-https://www.kaggle.com/patrickb1912/ipl-complete-dataset-20082020/metadata
+## 🛠️ Tech Stack
 
+| Layer | Technology |
+|---|---|
+| Back end | Java 11, Spring Boot, Spring Web (REST) |
+| Data loading | Spring Batch (reader → processor → writer) |
+| Persistence | Spring Data JPA, JPQL, HSQLDB (in-memory) |
+| Front end | React 17, React Router, SCSS, react-minimal-pie-chart |
+| Build | Maven, npm |
 
-## Contributing
-Look at the Issues tab for feature improvements and bugs filed for this repo. Make sure you watch the [YouTube playlist](https://youtube.com/playlist?list=PLqq-6Pq4lTTa8V613TZhGq4o8hSgkMGQ0
-)  to see how this application is built first! 
+## 🏗️ Architecture
+
+```
+match-data.csv ──► Spring Batch job ──► HSQLDB (Match, Team tables)
+                    (MatchDataProcessor)        │
+                                                ▼
+React SPA  ◄──── JSON ────  TeamController (REST API)
+(HomePage, TeamPage,        MatchRepository / TeamRepository
+ MatchPage)
+```
+
+## 🔌 REST API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/team` | List all teams |
+| GET | `/team/{teamName}` | Team details with its 4 latest matches |
+| GET | `/team/{teamName}/matches?year={year}` | All matches of a team in a given season |
+
+## 🚀 Getting Started
+
+**Prerequisites:** JDK 11+, Node.js and npm
+
+**Back end**
+```bash
+git clone https://github.com/abhi1185-code/ipl-dashboard.git
+cd ipl-dashboard
+./mvnw spring-boot:run        # on Windows: mvnw.cmd spring-boot:run
+```
+The API runs at http://localhost:8080. The built React app is also served from `src/main/resources/public`, so the full app is available at the same address.
+
+**Front end (development mode)**
+```bash
+cd src/frontend
+npm install
+npm start
+```
+Set `REACT_APP_API_ROOT_URL` in `src/frontend/.env` to the back-end URL (for example `http://localhost:8080`).
+
+## 📊 Dataset
+
+[IPL Complete Dataset (2008–2020)](https://www.kaggle.com/patrickb1912/ipl-complete-dataset-20082020) on Kaggle.
+
+## 👤 Author
+
+**Abhishek Verma** — [GitHub](https://github.com/abhi1185-code) · abhi.newgbu1185@gmail.com
